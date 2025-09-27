@@ -20,7 +20,7 @@
 
   <script src="products.json" type="module"></script>
   <script type="module">
-    import products from './products.json' assert { type: 'json' };
+    const products = await fetch('./products.json').then(r => r.json());
     const catalog = document.getElementById('catalog');
     products.forEach(p => {
       const card = document.createElement('div');
