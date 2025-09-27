@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -9,13 +9,13 @@
 <body>
   <header>
     <h1>Smart Minimalism & Eco Decor</h1>
-    <p>Кликайте на товар — покупайте со скидкой на AliExpress</p>
+    <p>Click any item — buy with discount on AliExpress</p>
   </header>
 
   <main id="catalog"></main>
 
   <footer>
-    <small>Партнёрские ссылки AliExpress | Все права защищены © 2025</small>
+    <small>AliExpress affiliate links | All rights reserved © 2025</small>
   </footer>
 
   <script src="products.json" type="module"></script>
@@ -29,8 +29,8 @@
         <img src="${p.img}" alt="${p.title}" loading="lazy">
         <div class="info">
           <h3>${p.title}</h3>
-          <span class="price">${p.price} $</span>
-          <a href="${p.link}" target="_blank" rel="noopener">Купить со скидкой</a>
+          <span class="price">$${p.price}</span>
+          <a href="${p.link}" target="_blank" rel="noopener">Buy with discount</a>
         </div>`;
       catalog.appendChild(card);
     });
