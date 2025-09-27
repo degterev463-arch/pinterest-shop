@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Minimalism & Eco Decor</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>Smart Minimalism & Eco Decor</h1>
+    <p>Кликайте на товар — покупайте со скидкой на AliExpress</p>
+  </header>
+
+  <main id="catalog"></main>
+
+  <footer>
+    <small>Партнёрские ссылки AliExpress | Все права защищены © 2025</small>
+  </footer>
+
+  <script src="products.json" type="module"></script>
+  <script type="module">
+    import products from './products.json' assert { type: 'json' };
+    const catalog = document.getElementById('catalog');
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <div class="info">
+          <h3>${p.title}</h3>
+          <span class="price">${p.price} $</span>
+          <a href="${p.link}" target="_blank" rel="noopener">Купить со скидкой</a>
+        </div>`;
+      catalog.appendChild(card);
+    });
+  </script>
+</body>
+</html>
